@@ -1,0 +1,11 @@
+project: savantenvs/sockpp
+target: tls-client
+
+cmds:
+  - cmd: /mayhem/fuzz_tls_client
+    libfuzzer: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/tls-client/testsuite
